@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Interactive Quiz</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+    }
+
+    .quiz-container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+      padding: 40px;
+      width: 400px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    h1 {
+      color: #4A00E0;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .question {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    button.option {
+      padding: 10px 20px;
+      background: #e9ecef;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s ease-in-out;
+    }
+
+    button.option:hover {
+      background: #d6d8ff;
+    }
+
+    button.correct {
+      background: #28a745;
+      color: white;
+    }
+
+    button.wrong {
+      background: #dc3545;
+      color: white;
+    }
+
+    #next-btn {
+      display: none;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #007bff;
+      border: none;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    #next-btn:hover {
+      background: #0056b3;
+    }
+
+    #result {
+      display: none;
+      font-size: 1.3rem;
+      color: #333;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-container">
+    <h1>🧠 HTML & CSS Quiz</h1>
+    <div id="quiz-box">
+      <div class="question" id="question"></div>
+      <div class="options" id="options"></div>
+      <button id="next-btn">Next ➡️</button>
+    </div>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "1️⃣ What does HTML stand for?",
+        options: ["Hyper Text Markup Language", "High Transfer Machine Language", "Hyper Text Machine Learning"],
+        correct: 0
+      },
+      {
+        question: "2️⃣ Which tag is used to create a hyperlink?",
+        options: ["<link>", "<a>", "<href>"],
+        correct: 1
+      },
+      {
+        question: "3️⃣ CSS stands for?",
+        options: ["Creative Style System", "Cascading Style Sheets", "Computer Style Sheets"],
+        correct: 1
+      },
+      {
+        question: "4️⃣ Which property changes text color in CSS?",
+        options: ["font-color", "color", "text-style"],
+        correct: 1
+      },
+      {
+        question: "5️⃣ Which HTML element holds JavaScript?",
+        options: ["<js>", "<javascript>", "<script>"],
+        correct: 2
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const nextBtn = document.getElementById("next-btn");
+    const resultEl = document.getElementById("result");
+
+    function showQuestion() {
+      const q = quizData[currentQuestion];
+      questionEl.textContent = q.question;
+      optionsEl.innerHTML = "";
+
+      q.options.forEach((opt, index) => {
+        const button = document.createElement("button");
+        button.textContent = opt;
+        button.classList.add("option");
+        button.addEventListener("click", () => checkAnswer(index, button));
+        optionsEl.appendChild(button);
+      });
+    }
+
+    function checkAnswer(selectedIndex, button) {
+      const correctIndex = quizData[currentQuestion].correct;
+      const optionButtons = document.querySelectorAll(".option");
+
+      optionButtons.forEach(btn => btn.disabled = true);
+
+      if (selectedIndex === correctIndex) {
+        button.classList.add("correct");
+        score++;
+        alert("✅ Correct!");
+      } else {
+        button.classList.add("wrong");
+        alert("❌ Wrong! Correct answer: " + quizData[currentQuestion].options[correctIndex]);
+      }
+
+      nextBtn.style.display = "inline-block";
+    }
+
+    nextBtn.addEventListener("click", () => {
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        nextBtn.style.display = "none";
+        showQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    function showResult() {
+      document.getElementById("quiz-box").style.display = "none";
+      resultEl.style.display = "block";
+      resultEl.textContent = `🎉 You scored ${score} out of ${quizData.length}!`;
+    }
+
+    showQuestion();
+  </script>
+
+</body>
+</html>
